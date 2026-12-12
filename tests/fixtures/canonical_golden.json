@@ -1,0 +1,123 @@
+{
+  "non_ascii_nfd_preserved": {
+    "event": {
+      "canon_version": 1,
+      "leaf_type": "event",
+      "evidence_id": "ev-001",
+      "source": "syslog",
+      "timestamp_utc": "2026-01-15T10:00:00.000000Z",
+      "timestamp_orig": "Jan 15 10:00:00",
+      "tz_orig": "UTC",
+      "tz_confidence": "explicit",
+      "host": "srv-01",
+      "user": "café",
+      "user_sid": null,
+      "event_type": "auth_success",
+      "event_id": "sshd",
+      "message": "Accepted publickey for café",
+      "metadata": {
+        "nested": {
+          "b": 2,
+          "a": 1
+        },
+        "tags": [
+          "ssh",
+          "key"
+        ]
+      },
+      "raw_encoding": "utf-8",
+      "raw_payload": "Jan 15 10:00:00 srv-01 sshd[1]: Accepted publickey for café",
+      "decoding_error": null
+    },
+    "canonical_utf8": "{\"canon_version\":1,\"decoding_error\":null,\"event_id\":\"sshd\",\"event_type\":\"auth_success\",\"evidence_id\":\"ev-001\",\"host\":\"srv-01\",\"leaf_type\":\"event\",\"message\":\"Accepted publickey for café\",\"metadata\":{\"nested\":{\"a\":1,\"b\":2},\"tags\":[\"ssh\",\"key\"]},\"raw_encoding\":\"utf-8\",\"raw_payload\":\"Jan 15 10:00:00 srv-01 sshd[1]: Accepted publickey for café\",\"source\":\"syslog\",\"timestamp_orig\":\"Jan 15 10:00:00\",\"timestamp_utc\":\"2026-01-15T10:00:00.000000Z\",\"tz_confidence\":\"explicit\",\"tz_orig\":\"UTC\",\"user\":\"café\",\"user_sid\":null}",
+    "canonical_sha256": "ac91f75940da5b043a853f2cdb9cea931bdd8e38c32774ab819745f439701cd2",
+    "rfc6962_leaf_sha256": "4f7f76929db2a8bc5c2c9fa2b5023b11c4be807d300e6042a7ee8dfb01fc6474"
+  },
+  "empty_string_vs_null": {
+    "event": {
+      "canon_version": 1,
+      "leaf_type": "event",
+      "evidence_id": "ev-001",
+      "source": "evtx",
+      "timestamp_utc": "2026-01-15T10:00:01.000000Z",
+      "timestamp_orig": "2026-01-15T10:00:01.0000000Z",
+      "tz_orig": "UTC",
+      "tz_confidence": "utc_native",
+      "host": "WIN-DC01",
+      "user": "",
+      "user_sid": null,
+      "event_type": "service_install",
+      "event_id": "7045",
+      "message": "",
+      "metadata": {
+        "empty": "",
+        "missing": null
+      },
+      "raw_encoding": "utf-8",
+      "raw_payload": "<Event/>",
+      "decoding_error": null
+    },
+    "canonical_utf8": "{\"canon_version\":1,\"decoding_error\":null,\"event_id\":\"7045\",\"event_type\":\"service_install\",\"evidence_id\":\"ev-001\",\"host\":\"WIN-DC01\",\"leaf_type\":\"event\",\"message\":\"\",\"metadata\":{\"empty\":\"\",\"missing\":null},\"raw_encoding\":\"utf-8\",\"raw_payload\":\"<Event/>\",\"source\":\"evtx\",\"timestamp_orig\":\"2026-01-15T10:00:01.0000000Z\",\"timestamp_utc\":\"2026-01-15T10:00:01.000000Z\",\"tz_confidence\":\"utc_native\",\"tz_orig\":\"UTC\",\"user\":\"\",\"user_sid\":null}",
+    "canonical_sha256": "eed0a383d2a1ce49779528d38237b2a6d22e66b5c0cc58fa604b35290ffa550d",
+    "rfc6962_leaf_sha256": "7edade140d111562f74e75d3f1e74a5bda23df850e8e2c253df1dc881498a182"
+  },
+  "large_int_boundary": {
+    "event": {
+      "canon_version": 1,
+      "leaf_type": "event",
+      "evidence_id": "ev-002",
+      "source": "chrome",
+      "timestamp_utc": "2026-01-15T10:00:02.000000Z",
+      "timestamp_orig": "13412944802000000",
+      "tz_orig": "UTC",
+      "tz_confidence": "utc_native",
+      "host": "workstation-1",
+      "user": null,
+      "user_sid": null,
+      "event_type": "web_visit",
+      "event_id": "visit:link",
+      "message": "Visited example.com",
+      "metadata": {
+        "max_safe": 9007199254740992,
+        "oversized_str": "9007199254740993",
+        "nested": {
+          "z": true,
+          "a": false
+        }
+      },
+      "raw_encoding": "utf-8",
+      "raw_payload": "url=https://example.com",
+      "decoding_error": null
+    },
+    "canonical_utf8": "{\"canon_version\":1,\"decoding_error\":null,\"event_id\":\"visit:link\",\"event_type\":\"web_visit\",\"evidence_id\":\"ev-002\",\"host\":\"workstation-1\",\"leaf_type\":\"event\",\"message\":\"Visited example.com\",\"metadata\":{\"max_safe\":9007199254740992,\"nested\":{\"a\":false,\"z\":true},\"oversized_str\":\"9007199254740993\"},\"raw_encoding\":\"utf-8\",\"raw_payload\":\"url=https://example.com\",\"source\":\"chrome\",\"timestamp_orig\":\"13412944802000000\",\"timestamp_utc\":\"2026-01-15T10:00:02.000000Z\",\"tz_confidence\":\"utc_native\",\"tz_orig\":\"UTC\",\"user\":null,\"user_sid\":null}",
+    "canonical_sha256": "b57df4c53b94886fb855d1f02961f66dc9d80f2a602fb2595e1112b3b0990f80",
+    "rfc6962_leaf_sha256": "0895c3fdf5e0d7be12c94c244c08b8c0f59b3ca2f7b4aa0cdd3b0fdb523baa02"
+  },
+  "invalid_utf8_base64": {
+    "event": {
+      "canon_version": 1,
+      "leaf_type": "event",
+      "evidence_id": "ev-003",
+      "source": "syslog",
+      "timestamp_utc": "2026-01-15T10:00:03.000000Z",
+      "timestamp_orig": "Jan 15 10:00:03",
+      "tz_orig": "UTC",
+      "tz_confidence": "assumed_cli",
+      "host": "gw-01",
+      "user": null,
+      "user_sid": null,
+      "event_type": "raw_syslog",
+      "event_id": "kernel",
+      "message": "Malformed UTF-8 bytes preserved as base64",
+      "metadata": {
+        "byte_len": 11
+      },
+      "raw_encoding": "base64",
+      "raw_payload": "YmFkLf/+LWJ5dGVz",
+      "decoding_error": "UnicodeDecodeError@offset:4"
+    },
+    "canonical_utf8": "{\"canon_version\":1,\"decoding_error\":\"UnicodeDecodeError@offset:4\",\"event_id\":\"kernel\",\"event_type\":\"raw_syslog\",\"evidence_id\":\"ev-003\",\"host\":\"gw-01\",\"leaf_type\":\"event\",\"message\":\"Malformed UTF-8 bytes preserved as base64\",\"metadata\":{\"byte_len\":11},\"raw_encoding\":\"base64\",\"raw_payload\":\"YmFkLf/+LWJ5dGVz\",\"source\":\"syslog\",\"timestamp_orig\":\"Jan 15 10:00:03\",\"timestamp_utc\":\"2026-01-15T10:00:03.000000Z\",\"tz_confidence\":\"assumed_cli\",\"tz_orig\":\"UTC\",\"user\":null,\"user_sid\":null}",
+    "canonical_sha256": "b2c55d4e2e368f52ff84624ee0e3fe6c9f2bc8fff5a645ac7f6ed610f659604b",
+    "rfc6962_leaf_sha256": "bd6ebc0e3af184611ba524c36b27358555bf7464fedf45c6693f81663010405c"
+  }
+}
