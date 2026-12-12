@@ -1,0 +1,19 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.0
+    hooks:
+      - id: ruff
+        args: [--fix]
+
+  - repo: local
+    hooks:
+      - id: block-keys-and-evidence-dbs
+        name: Block private keys, DBs, and browser History files
+        entry: bash -c 'git diff --cached --name-only | grep -E "(\.key$|\.pem$|\.db$|\.sqlite$|^keys/|^data/|(^|/)History($|-))" && exit 1 || exit 0'
+        language: system
+        pass_filenames: false

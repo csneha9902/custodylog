@@ -1,0 +1,35 @@
+# Python & environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+
+# Cryptographic keys & checkpoints (NEVER commit private keys)
+*.key
+*.pem
+keys/
+*.sth.json
+
+# Forensic databases, raw evidence & downloaded public corpora
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+data/
+History
+History-*
+reports/
+
+# OS & editor artifacts
+.DS_Store
+.vscode/
+.idea/

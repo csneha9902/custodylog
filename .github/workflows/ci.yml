@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Evidence and key-file hygiene guard
+        run: |
+          tracked_forbidden=$(git ls-files | grep -E '(\.key$|\.pem$|\.db$|\.sqlite$|^keys/|^data/|(^|/)History($|-))' || true)
+          if [ -n "$tracked_forbidden" ]; then
+            echo "Forbidden sensitive or binary artifact tracked in git:"
+            echo "$tracked_forbidden"
+            exit 1
+          fi
+
+  lint-type-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --frozen --extra dev
+
+      - name: Lint with ruff
+        run: uv run ruff check src tests scripts
+
+      - name: Type-check with mypy
+        run: uv run mypy src
+
+      - name: Run test suite with coverage
+        run: uv run pytest --cov=chainlens --cov-report=term-missing
