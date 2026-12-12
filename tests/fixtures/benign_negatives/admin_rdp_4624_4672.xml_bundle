@@ -1,0 +1,34 @@
+<Events>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <EventID>4624</EventID>
+      <EventRecordID>30</EventRecordID>
+      <TimeCreated SystemTime="2026-06-01T11:00:00.000000Z"/>
+      <Channel>Security</Channel>
+      <Computer>WIN-DC01</Computer>
+      <Security UserID="S-1-5-21-500"/>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">sec_admin</Data>
+      <Data Name="TargetDomainName">CORP</Data>
+      <Data Name="TargetLogonId">0x55aa1</Data>
+      <Data Name="LogonType">10</Data>
+      <Data Name="IpAddress">10.10.10.50</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <EventID>4672</EventID>
+      <EventRecordID>31</EventRecordID>
+      <TimeCreated SystemTime="2026-06-01T11:00:00.001000Z"/>
+      <Channel>Security</Channel>
+      <Computer>WIN-DC01</Computer>
+      <Security UserID="S-1-5-21-500"/>
+    </System>
+    <EventData>
+      <Data Name="SubjectUserName">sec_admin</Data>
+      <Data Name="SubjectDomainName">CORP</Data>
+      <Data Name="SubjectLogonId">0x55aa1</Data>
+    </EventData>
+  </Event>
+</Events>

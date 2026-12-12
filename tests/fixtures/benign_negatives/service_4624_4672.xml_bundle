@@ -1,0 +1,64 @@
+<Events>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <EventID>4624</EventID>
+      <EventRecordID>10</EventRecordID>
+      <TimeCreated SystemTime="2026-06-01T08:00:00.000000Z"/>
+      <Channel>Security</Channel>
+      <Computer>WIN-BENIGN01</Computer>
+      <Security UserID="S-1-5-18"/>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">SYSTEM</Data>
+      <Data Name="TargetDomainName">NT AUTHORITY</Data>
+      <Data Name="TargetLogonId">0x3e7</Data>
+      <Data Name="LogonType">5</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <EventID>4672</EventID>
+      <EventRecordID>11</EventRecordID>
+      <TimeCreated SystemTime="2026-06-01T08:00:00.001000Z"/>
+      <Channel>Security</Channel>
+      <Computer>WIN-BENIGN01</Computer>
+      <Security UserID="S-1-5-18"/>
+    </System>
+    <EventData>
+      <Data Name="SubjectUserName">SYSTEM</Data>
+      <Data Name="SubjectDomainName">NT AUTHORITY</Data>
+      <Data Name="SubjectLogonId">0x3e7</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <EventID>4624</EventID>
+      <EventRecordID>12</EventRecordID>
+      <TimeCreated SystemTime="2026-06-01T08:00:05.000000Z"/>
+      <Channel>Security</Channel>
+      <Computer>WIN-BENIGN01</Computer>
+      <Security UserID="S-1-5-18"/>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">svc_monitor</Data>
+      <Data Name="TargetDomainName">CORP</Data>
+      <Data Name="TargetLogonId">0x99a1</Data>
+      <Data Name="LogonType">5</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <EventID>4672</EventID>
+      <EventRecordID>13</EventRecordID>
+      <TimeCreated SystemTime="2026-06-01T08:00:05.002000Z"/>
+      <Channel>Security</Channel>
+      <Computer>WIN-BENIGN01</Computer>
+      <Security UserID="S-1-5-18"/>
+    </System>
+    <EventData>
+      <Data Name="SubjectUserName">svc_monitor</Data>
+      <Data Name="SubjectDomainName">CORP</Data>
+      <Data Name="SubjectLogonId">0x99a1</Data>
+    </EventData>
+  </Event>
+</Events>

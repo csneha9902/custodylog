@@ -1,0 +1,19 @@
+<Events>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <EventID>4624</EventID>
+      <EventRecordID>20</EventRecordID>
+      <TimeCreated SystemTime="2026-06-01T09:15:00.000000Z"/>
+      <Channel>Security</Channel>
+      <Computer>WIN-BENIGN01</Computer>
+      <Security UserID="S-1-5-21-1001"/>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">alice</Data>
+      <Data Name="TargetDomainName">CORP</Data>
+      <Data Name="TargetLogonId">0x11223</Data>
+      <Data Name="LogonType">2</Data>
+      <Data Name="IpAddress">127.0.0.1</Data>
+    </EventData>
+  </Event>
+</Events>

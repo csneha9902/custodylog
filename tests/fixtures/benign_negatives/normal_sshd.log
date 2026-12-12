@@ -1,0 +1,4 @@
+Jun  1 09:00:01 web-01 sshd[101]: Accepted publickey for alice from 10.0.1.10 port 51200 ssh2
+Jun  1 09:05:12 web-01 sshd[102]: Accepted publickey for bob from 10.0.1.11 port 51201 ssh2
+Jun  1 09:10:00 web-01 sshd[103]: Failed password for alice from 10.0.1.10 port 51202 ssh2
+Jun  1 09:10:15 web-01 sshd[104]: Accepted password for alice from 10.0.1.10 port 51202 ssh2

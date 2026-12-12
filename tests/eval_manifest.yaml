@@ -1,0 +1,129 @@
+# Manifest-First Evaluation Ground Truth
+# Written BEFORE detection rule implementation to prevent post-hoc sample selection.
+# Note: Public EVTX-ATTACK-SAMPLES (GPL-3.0) and LogHub (academic/research) are fetched
+# into gitignored data/ by scripts/download_samples.py at pinned commits.
+
+datasets:
+  evtx_attack_samples:
+    repo: "https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES.git"
+    commit: "4ceed2f4706daf601c212a8f91c113dd85349a2c"
+    license: "GPL-3.0"
+  loghub_openssh:
+    repo: "https://github.com/logpai/loghub.git"
+    commit: "dd61d0952749ee7963bde24220d1be5ede023033"
+    file: "OpenSSH/OpenSSH_2k.log"
+    license: "Research / Academic (LogHub)"
+
+selection_criteria:
+  - "Select real EVTX captures whose MITRE ATT&CK directory/filename targets CL-001..CL-005 event IDs (104, 1102, 4720, 7045, 4624/4625, 4672)."
+  - "Include non-matching EVTX-ATTACK-SAMPLES captures (Sysmon, BloodHound, 4732) as cross-technique negatives."
+  - "Treat LogHub OpenSSH_2k.log honestly as noisy internet-facing SSH logs (not clean benign data)."
+  - "Because no live Windows VM was available, normal benign Windows EVTX baselines are explicitly labeled synthetic_negative fixtures."
+
+cases:
+  # --- Real Public EVTX Attack Samples ---
+  - id: evtx_104_cleared
+    path: "data/EVTX-ATTACK-SAMPLES/Defense Evasion/DE_104_system_log_cleared.evtx"
+    source: evtx
+    corpus_role: real_public_attack
+    expected_rules: ["CL-002"]
+
+  - id: evtx_1102_cleared
+    path: "data/EVTX-ATTACK-SAMPLES/Defense Evasion/DE_1102_security_log_cleared.evtx"
+    source: evtx
+    corpus_role: real_public_attack
+    expected_rules: ["CL-002"]
+
+  - id: evtx_4720_fake_computer
+    path: "data/EVTX-ATTACK-SAMPLES/Defense Evasion/DE_Fake_ComputerAccount_4720.evtx"
+    source: evtx
+    corpus_role: real_public_attack
+    expected_rules: ["CL-003"]
+
+  - id: evtx_7045_remote_service
+    path: "data/EVTX-ATTACK-SAMPLES/Lateral Movement/LM_Remote_Service02_7045.evtx"
+    source: evtx
+    corpus_role: real_public_attack
+    expected_rules: ["CL-004"]
+
+  - id: evtx_7045_namedpipe_privesc
+    path: "data/EVTX-ATTACK-SAMPLES/Privilege Escalation/System_7045_namedpipe_privesc.evtx"
+    source: evtx
+    corpus_role: real_public_attack
+    expected_rules: ["CL-004"]
+
+  - id: evtx_4624_4625_chrome
+    path: "data/EVTX-ATTACK-SAMPLES/Credential Access/CA_4624_4625_LogonType2_LogonProc_chrome.evtx"
+    source: evtx
+    corpus_role: real_public_attack
+    expected_rules: ["CL-001"]
+
+  - id: evtx_4624_pth_source
+    path: "data/EVTX-ATTACK-SAMPLES/Lateral Movement/LM_4624_mimikatz_sekurlsa_pth_source_machine.evtx"
+    source: evtx
+    corpus_role: real_public_attack
+    expected_rules: []
+
+  - id: evtx_4732_admins_added
+    path: "data/EVTX-ATTACK-SAMPLES/Persistence/Network_Service_Guest_added_to_admins_4732.evtx"
+    source: evtx
+    corpus_role: real_public_cross_technique_negative
+    expected_rules: []
+
+  - id: evtx_sysmon_chm
+    path: "data/EVTX-ATTACK-SAMPLES/Execution/Sysmon_Exec_CompiledHTML.evtx"
+    source: evtx
+    corpus_role: real_public_cross_technique_negative
+    expected_rules: []
+
+  - id: evtx_bloodhound
+    path: "data/EVTX-ATTACK-SAMPLES/Discovery/discovery_bloodhound.evtx"
+    source: evtx
+    corpus_role: real_public_cross_technique_negative
+    expected_rules: []
+
+  # --- Real Public Noisy Syslog (LogHub OpenSSH) ---
+  - id: loghub_openssh_2k
+    path: "data/OpenSSH_2k.log"
+    source: syslog
+    year: 2016
+    tz: "UTC"
+    corpus_role: real_public_noisy
+    expected_rules: ["CL-001"]
+
+  # --- Synthetic Benign Negative Baselines (Explicitly Labeled) ---
+  - id: synth_benign_service_4672_4624
+    path: "tests/fixtures/benign_negatives/service_4624_4672.xml_bundle"
+    source: evtx_xml_bundle
+    corpus_role: synthetic_negative
+    expected_rules: []
+
+  - id: synth_benign_interactive_4624
+    path: "tests/fixtures/benign_negatives/interactive_4624.xml_bundle"
+    source: evtx_xml_bundle
+    corpus_role: synthetic_negative
+    expected_rules: []
+
+  - id: synth_benign_sshd_normal
+    path: "tests/fixtures/benign_negatives/normal_sshd.log"
+    source: syslog
+    year: 2026
+    tz: "UTC"
+    corpus_role: synthetic_negative
+    expected_rules: []
+
+  # --- Synthetic Positive Fixture for CL-005 (Non-Service 4672 + 4624) ---
+  - id: synth_pos_admin_4672_4624
+    path: "tests/fixtures/benign_negatives/admin_rdp_4624_4672.xml_bundle"
+    source: evtx_xml_bundle
+    corpus_role: synthetic_positive
+    expected_rules: ["CL-005"]
+
+experimental_cases:
+  - id: synth_exp_cl006_unusual_hours
+    path: "tests/fixtures/benign_negatives/unusual_hours_sshd.log"
+    source: syslog
+    year: 2026
+    tz: "UTC"
+    corpus_role: experimental_synthetic
+    expected_rules: ["CL-006"]
